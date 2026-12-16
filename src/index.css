@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-navy: #171064;
+    --brand-navy-deep: #0b0d4c;
+    --brand-azure: #009de0;
+    --brand-teal: #00ada9;
+    --brand-gold: #ffbc00;
+    --brand-amber: #f5820d;
+    --surface-ivory: #faf9f5;
+    --surface-linen: #f2f0e8;
+    --surface-mist: #eef5f8;
+    --ink-primary: #14182b;
+    --ink-secondary: #475069;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-ivory);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Subtle architectural grid overlay */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 16, 100, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 16, 100, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Brand gradient stroke / accent ribbon */
+.bg-tricennium-spectrum {
+  background: linear-gradient(90deg, #171064 0%, #009de0 35%, #00ada9 68%, #ffbc00 100%);
+}
+
+/* Hide scrollbars cleanly for horizontal day rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print optimization for Registration Pass */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #registration-pass-printable,
+  #registration-pass-printable * {
+    visibility: visible;
+  }
+  #registration-pass-printable {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: 1px solid #171064 !important;
+  }
+}

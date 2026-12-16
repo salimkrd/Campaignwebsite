@@ -2,25 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, Calendar, CheckCircle2, MapPin, Users, X } from 'lucide-react';
 import type { CampaignProject, LanguageCode, ProjectCategory } from '../types/campaign';
 import { PROJECT_CATEGORIES } from '../config/campaignConfig';
-import { EditorialArtPlate } from './CampaignWordmark';
 
 interface ProjectsSectionProps {
   projects: CampaignProject[];
   language: LanguageCode;
   onSelectForRegistration: (projectId: string) => void;
 }
-
-const PLATE_MAP: Record<string, 'beacon' | 'heritage' | 'humanitarian' | 'ecology' | 'youth' | 'conference'> = {
-  'Education and Knowledge': 'beacon',
-  'Healthcare and Wellness': 'humanitarian',
-  'Humanitarian Services': 'humanitarian',
-  'Environmental Sustainability': 'ecology',
-  'Youth Empowerment': 'youth',
-  'Cultural Heritage': 'heritage',
-  'Community Development': 'humanitarian',
-  'Spiritual and Intellectual Development': 'heritage',
-  'Anniversary Conference': 'conference',
-};
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   projects,
@@ -45,11 +32,29 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         />
       );
     }
+    if (project.id === 'proj-health') {
+      return (
+        <img
+          src="./assets/gallery/she-campus.jpg"
+          alt={`${project.name} — Ma'din Campus Wellness`}
+          className="w-full h-full object-cover object-center"
+        />
+      );
+    }
     if (project.id === 'proj-humanitarian') {
       return (
         <img
           src="./assets/gallery/ableworld.jpg"
           alt={`${project.name} — Ma'din Able World`}
+          className="w-full h-full object-cover object-center"
+        />
+      );
+    }
+    if (project.id === 'proj-heritage') {
+      return (
+        <img
+          src="./assets/gallery/capturing-madin-1.jpg"
+          alt={`${project.name} — Malabar Heritage & Architecture`}
           className="w-full h-full object-cover object-center"
         />
       );
@@ -100,10 +105,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       );
     }
     return (
-      <EditorialArtPlate
-        variant={PLATE_MAP[project.category] || 'beacon'}
-        accentColor={project.accentColor}
-        code={project.code}
+      <img
+        src="./assets/gallery/chairman-students.jpg"
+        alt={project.name}
+        className="w-full h-full object-cover object-center"
       />
     );
   };

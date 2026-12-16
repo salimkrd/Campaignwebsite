@@ -13,7 +13,6 @@ const CATEGORIES: Array<'All' | GalleryItem['category']> = [
   'Campus Architecture',
   'Academic & Knowledge',
   'Community & Service',
-  'Anniversary Concepts',
 ];
 
 export const GallerySection: React.FC<GallerySectionProps> = ({ gallery, language }) => {

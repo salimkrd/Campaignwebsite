@@ -345,16 +345,16 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
             </button>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="divide-y divide-[#171064]/12 border-t border-b border-[#171064]/15 bg-white">
             {filteredSchedule.map((item) => {
               const dateParts = formatShortDayMonth(item.date);
               return (
                 <article
                   key={item.id}
-                  className={`rounded-2xl border p-5 sm:p-6 transition-all grid grid-cols-1 lg:grid-cols-12 gap-5 items-center ${
+                  className={`py-6 px-3 sm:px-5 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-5 items-center ${
                     item.featured
-                      ? 'bg-[#FAF9F5] border-[#009DE0]/40 shadow-2xs'
-                      : 'bg-white border-[#171064]/12 hover:border-[#009DE0]'
+                      ? 'bg-[#FAF9F5]/85 hover:bg-[#FAF9F5]'
+                      : 'hover:bg-[#FAF9F5]/60'
                   }`}
                 >
                   {/* Date & Day Column */}

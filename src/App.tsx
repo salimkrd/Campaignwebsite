@@ -108,7 +108,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-[#15182B]">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-[#15182B] xl:pr-11">
       <Navbar
         settings={settings}
         language={language}

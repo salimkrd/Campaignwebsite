@@ -22,22 +22,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const campusPins = [
     {
       id: 'academic' as const,
-      x: '27%',
-      y: '58%',
+      x: '24%',
+      y: '62%',
       title: 'Academic Complex',
       detail: 'Ilm Commons & Research Symposia',
     },
     {
       id: 'courtyard' as const,
-      x: '49%',
-      y: '66%',
+      x: '47%',
+      y: '68%',
       title: 'Central Quadrangle',
       detail: 'Flag Hoisting & Service Pavilions',
     },
     {
       id: 'mosque' as const,
       x: '73%',
-      y: '75%',
+      y: '77%',
       title: "Ma'din Grand Mosque",
       detail: 'Spiritual Retreats & Dawn Reflections',
     },
@@ -54,250 +54,197 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#FAF9F5] bg-editorial-grid border-b border-[#171064]/10"
+      className="relative min-h-[88vh] lg:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#0E115E]"
     >
-      {/* Subtle architectural curved motif echoing the Tricennium ribbon */}
-      <svg
-        viewBox="0 0 1440 260"
-        className="pointer-events-none absolute top-0 left-0 w-full h-40 opacity-20"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 95 C380 185 780 -25 1440 120"
-          fill="none"
-          stroke="#009DE0"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M0 135 C420 220 840 20 1440 160"
-          fill="none"
-          stroke="#FFBC00"
-          strokeWidth="2"
-        />
-      </svg>
+      {/* Full-Bleed Panoramic Ma'din Academy Campus Aerial Photograph */}
+      <img
+        src="./assets/campus-aerial.webp"
+        alt="Aerial panorama of Ma'din Academy Campus showing the academic buildings, central courtyard, Grand Mosque, and lush surrounding hills"
+        className="absolute inset-0 w-full h-full object-cover object-[center_58%]"
+      />
 
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 lg:pt-10 lg:pb-16">
-        {/* Top Editorial Metadata Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#171064]/12">
+      {/* Refined Editorial Atmospheric Washes (keeps sky luminous for dark navy type & preserves campus buildings completely clear) */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[62%]"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(250,249,245,0.92) 0%, rgba(250,249,245,0.72) 48%, rgba(250,249,245,0.0) 100%)',
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%]"
+        style={{
+          background:
+            'linear-gradient(0deg, rgba(11,13,76,0.90) 0%, rgba(11,13,76,0.52) 52%, rgba(11,13,76,0.0) 100%)',
+        }}
+      />
+
+      {/* Interactive Architectural Landmark Discovery Pins on the Campus Landscape */}
+      <div className="hidden md:block">
+        {campusPins.map((pin) => {
+          const isSelected = activePin === pin.id;
+          return (
+            <div
+              key={pin.id}
+              style={{ left: pin.x, top: pin.y }}
+              className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
+            >
+              <button
+                type="button"
+                onClick={() => setActivePin(isSelected ? null : pin.id)}
+                className={`group relative w-7 h-7 rounded-full border-2 border-white shadow-xl flex items-center justify-center transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#FFBC00] scale-115'
+                    : 'bg-[#171064]/85 hover:bg-[#009DE0] hover:scale-110'
+                }`}
+                aria-label={`Inspect ${pin.title}`}
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    isSelected ? 'bg-[#171064]' : 'bg-[#FFBC00]'
+                  }`}
+                />
+              </button>
+
+              {isSelected && (
+                <div className="mt-2.5 -translate-x-1/2 left-1/2 relative w-56 bg-white/95 backdrop-blur-md text-[#171064] rounded-xl px-3.5 py-2.5 shadow-2xl border border-[#171064]/15">
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono-code uppercase tracking-wider text-[#009DE0] font-semibold">
+                    <MapPin className="w-3 h-3" />
+                    <span>Campus Zone</span>
+                  </div>
+                  <p className="text-xs font-bold leading-tight mt-0.5">{pin.title}</p>
+                  <p className="text-[11px] text-[#475069] mt-0.5 leading-snug">{pin.detail}</p>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Top Sky Editorial Composition: Crest + Monumental Title + Exact Tagline */}
+      <div className="relative z-10 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-7 sm:pt-10">
+        {/* Top Metadata Hairline */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#171064]/15">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#171064] text-white text-[11px] font-mono-code tracking-widest uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#FFBC00]" />
+            <span className="text-[11px] font-mono-code uppercase tracking-[0.26em] font-bold text-[#171064]">
               {settings.parentBrand}
             </span>
-            <span className="text-xs sm:text-sm font-semibold text-[#171064] tracking-wide">
-              {settings.anniversaryLabel} — {settings.anniversaryYears}
+            <span className="text-[#171064]/30">|</span>
+            <span className="text-[11px] font-mono-code uppercase tracking-[0.18em] text-[#007D9E] font-semibold">
+              {settings.anniversaryLabel} · {settings.anniversaryYears}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-[#475069] font-medium">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono-code text-[#171064]/80 font-semibold">
             <CalendarDays className="w-3.5 h-3.5 text-[#009DE0]" />
             <span>
-              Proposed 30-Day Window: <strong className="text-[#171064]">{settings.campaignStartDate}</strong> to{' '}
-              <strong className="text-[#171064]">{settings.campaignEndDate}</strong>
+              {settings.campaignStartDate} — {settings.campaignEndDate} (PROPOSED)
             </span>
           </div>
         </div>
 
-        {/* Asymmetric Editorial Split Hero */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch pt-8 lg:pt-10">
-          {/* Left Column: Layered Institutional Typography & Actions */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
-            <div className="space-y-5">
-              {/* Official Logo Frame */}
-              <div className="inline-flex items-center gap-4 bg-white px-4 py-3 rounded-xl border border-[#171064]/12 shadow-xs">
-                <img
-                  src="./assets/madin-tricennium-logo.png"
-                  alt="Ma'din Tricennium Official 30th Anniversary Logo"
-                  className="h-14 sm:h-16 w-auto object-contain"
-                />
-                <div className="h-10 w-px bg-[#171064]/12" />
-                <div>
-                  <p className="text-[11px] font-mono-code uppercase tracking-widest text-[#00ADA9] font-semibold">
-                    {settings.anniversaryYears}
-                  </p>
-                  <p className="text-xs font-bold text-[#171064]">30th Anniversary</p>
-                  <p className="text-[11px] text-[#475069]">{settings.organizationName}</p>
-                </div>
-              </div>
+        {/* Centered Luxury Editorial Lockup */}
+        <div className="text-center max-w-4xl mx-auto pt-5 sm:pt-7 space-y-3.5">
+          {/* Official Crest Badge (Unmodified Logo) */}
+          <div className="inline-flex items-center gap-3 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full border border-[#171064]/12 shadow-sm">
+            <img
+              src="./assets/madin-tricennium-logo.png"
+              alt="Ma'din Tricennium Official 30th Anniversary Logo"
+              className="h-10 sm:h-12 w-auto object-contain"
+            />
+            <span className="h-6 w-px bg-[#171064]/15" />
+            <span className="text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.2em] text-[#171064] font-bold pr-1">
+              {settings.organizationName}
+            </span>
+          </div>
 
-              <div>
-                <p className="text-xs font-mono-code uppercase tracking-[0.22em] text-[#009DE0] font-semibold mb-2">
-                  {language === 'en'
-                    ? 'Month-Long Mega Campaign'
-                    : 'മുപ്പതു ദിന മെഗാ കാമ്പെയ്ൻ'}
-                </p>
+          <p className="text-[11px] sm:text-xs font-mono-code uppercase tracking-[0.34em] text-[#0082A8] font-bold pt-1">
+            {language === 'en'
+              ? '30-Day Mega Anniversary Campaign'
+              : 'മുപ്പതു ദിന വാർഷിക മെഗാ കാമ്പെയ്ൻ'}
+          </p>
 
-                <h1 className="font-editorial font-bold text-5xl sm:text-6xl xl:text-[4.6rem] leading-[0.94] tracking-tight text-[#171064]">
-                  {settings.campaignName}
-                </h1>
+          {/* Monumental Campaign Display Title */}
+          <h1 className="font-editorial font-bold text-6xl sm:text-7xl lg:text-[6.2rem] leading-[0.88] tracking-tight text-[#171064] drop-shadow-[0_2px_18px_rgba(255,255,255,0.8)]">
+            {settings.campaignName}
+          </h1>
 
-                <p className="mt-2.5 text-sm sm:text-base font-semibold text-[#00ADA9] tracking-wide">
-                  {settings.campaignSubtitle}
-                </p>
-              </div>
+          {/* Exact Required Tagline in Italic Editorial Serif */}
+          <p className="font-editorial italic font-semibold text-2xl sm:text-3xl lg:text-[2.15rem] text-[#15182B] leading-snug">
+            &ldquo;{settings.tagline}&rdquo;
+          </p>
 
-              {/* Exact Required Tagline */}
-              <blockquote className="border-l-4 border-[#FFBC00] pl-4 py-1">
-                <p className="font-editorial italic text-2xl sm:text-3xl text-[#15182B] leading-snug">
-                  &ldquo;{settings.tagline}&rdquo;
-                </p>
-              </blockquote>
+          {/* Editorial CTAs */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+            <button
+              type="button"
+              onClick={onExploreCampaign}
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#171064] hover:bg-[#0e0a45] text-white text-xs sm:text-sm font-bold tracking-[0.12em] uppercase shadow-lg transition-all cursor-pointer"
+            >
+              <span>{language === 'en' ? 'Explore Campaign' : 'കാമ്പെയ്ൻ കാണുക'}</span>
+              <ArrowRight className="w-4 h-4 text-[#FFBC00]" />
+            </button>
 
-              <p className="text-sm sm:text-base text-[#475069] leading-relaxed max-w-xl">
-                {language === 'en'
-                  ? 'Thirty transformative days of scholarship, community wellness, humanitarian service, youth innovation, and spiritual dialogue leading to the 30th Anniversary Conference.'
-                  : 'വൈജ്ഞാനിക, മാനുഷിക, സാംസ്കാരിക, ആത്മീയ സംരംഭങ്ങളുടെ മുപ്പത് ദിനങ്ങൾ 30-ാം വാർഷിക സമ്മേളനത്തിലേക്ക് നയിക്കുന്നു.'}
-              </p>
+            <button
+              type="button"
+              onClick={onRegisterNow}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FFBC00] hover:bg-[#eab000] text-[#171064] text-xs sm:text-sm font-extrabold tracking-[0.12em] uppercase shadow-lg transition-all cursor-pointer"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>{language === 'en' ? 'Register Now' : 'രജിസ്റ്റർ ചെയ്യുക'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
-              {/* Primary CTAs */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <button
-                  type="button"
-                  onClick={onExploreCampaign}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#171064] hover:bg-[#0e0a45] text-white text-sm font-bold tracking-wide shadow-md transition-all cursor-pointer"
-                >
-                  <span>{language === 'en' ? 'Explore Campaign' : 'കാമ്പെയ്ൻ കാണുക'}</span>
-                  <ArrowRight className="w-4 h-4 text-[#FFBC00]" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onRegisterNow}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#FFBC00] hover:bg-[#eab000] text-[#171064] text-sm font-extrabold tracking-wide shadow-sm transition-all cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>{language === 'en' ? 'Register Now' : 'ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക'}</span>
-                </button>
-              </div>
+      {/* Bottom Perimeter Bar over Lush Foreground (Countdown + Campus Caption + Scroll Trigger) */}
+      <div className="relative z-10 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-10 pb-6 sm:pb-8 pt-28 sm:pt-36">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-t border-white/20 pt-5">
+          {/* Left: Location & Scroll Cue */}
+          <div className="space-y-2 text-white">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono-code uppercase tracking-[0.2em] text-[#FFBC00]">
+              <MapPin className="w-3.5 h-3.5" />
+              <span>Ma&apos;din Academy Campus · Swalath Nagar, Malappuram</span>
             </div>
-
-            {/* Live Anniversary Conference Countdown */}
-            <div className="bg-white border border-[#171064]/12 rounded-xl p-4 shadow-xs">
-              <div className="flex items-center justify-between mb-2.5">
-                <span className="text-[11px] font-mono-code uppercase tracking-wider font-semibold text-[#171064]">
-                  Anniversary Conference Countdown
-                </span>
-                <span className="text-[11px] text-[#009DE0] font-semibold">Target: 08 Feb 2027</span>
-              </div>
-              <div className="grid grid-cols-4 gap-2 text-center">
-                {[
-                  { label: 'Days', val: countdown.days },
-                  { label: 'Hours', val: countdown.hours },
-                  { label: 'Mins', val: countdown.minutes },
-                  { label: 'Secs', val: countdown.seconds },
-                ].map((unit) => (
-                  <div
-                    key={unit.label}
-                    className="bg-[#FAF9F5] border border-[#171064]/8 rounded-lg py-2 px-1"
-                  >
-                    <div className="font-mono-code text-xl sm:text-2xl font-bold text-[#171064] leading-none">
-                      {String(unit.val).padStart(2, '0')}
-                    </div>
-                    <div className="text-[10px] uppercase tracking-widest text-[#475069] mt-1 font-semibold">
-                      {unit.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <div className="flex items-center gap-4">
+              <a
+                href="#about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onExploreCampaign();
+                }}
+                className="inline-flex items-center gap-2 text-xs font-mono-code uppercase tracking-[0.22em] text-white/90 hover:text-[#FFBC00] transition-colors"
+              >
+                <span>Scroll to 30-Day Story</span>
+                <ArrowDown className="w-3.5 h-3.5 animate-bounce text-[#FFBC00]" />
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Cinematic Aerial Campus Photograph Showcase */}
-          <div className="lg:col-span-7 flex flex-col">
-            <div className="relative flex-1 min-h-[340px] sm:min-h-[460px] lg:min-h-[560px] rounded-2xl overflow-hidden border border-[#171064]/15 shadow-xl group bg-[#0E115E]">
-              {/* Unobstructed High-Resolution Campus Aerial Photo */}
-              <img
-                src="./assets/campus-aerial.webp"
-                alt="Aerial view of Ma'din Academy Campus showing the academic buildings, central courtyard, Grand Mosque, and lush surrounding hills"
-                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
-              />
-
-              {/* Subtle Bottom-Only Gradient for Caption Legibility (preserves sky, hills & buildings) */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#0B0D4C]/85 via-[#0B0D4C]/35 to-transparent" />
-
-              {/* Interactive Campus Discovery Pins (inspired by editorial map hotspots) */}
-              <div className="hidden sm:block">
-                {campusPins.map((pin) => {
-                  const isSelected = activePin === pin.id;
-                  return (
-                    <div
-                      key={pin.id}
-                      style={{ left: pin.x, top: pin.y }}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setActivePin(isSelected ? null : pin.id)}
-                        className={`w-6 h-6 rounded-full border-2 border-white shadow-lg flex items-center justify-center transition-transform cursor-pointer ${
-                          isSelected
-                            ? 'bg-[#FFBC00] scale-115'
-                            : 'bg-[#171064]/85 hover:bg-[#009DE0] hover:scale-110'
-                        }`}
-                        aria-label={`Inspect ${pin.title}`}
-                      >
-                        <span
-                          className={`w-2 h-2 rounded-full ${
-                            isSelected ? 'bg-[#171064]' : 'bg-[#FFBC00]'
-                          }`}
-                        />
-                      </button>
-
-                      {isSelected && (
-                        <div className="mt-2 -translate-x-1/2 left-1/2 relative w-52 bg-white/95 backdrop-blur-md text-[#171064] rounded-xl p-2.5 shadow-xl border border-[#171064]/15 pointer-events-auto">
-                          <p className="text-[11px] font-bold leading-tight">{pin.title}</p>
-                          <p className="text-[10px] text-[#475069] mt-0.5 leading-snug">{pin.detail}</p>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Top-Right Subtle Architectural Coordinate Tag */}
-              <div className="absolute top-4 right-4 bg-white/92 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-[#171064]/15 shadow-sm flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#00ADA9]" />
-                <span className="text-[11px] font-mono-code font-semibold text-[#171064]">
-                  MA&apos;DIN CAMPUS · AERIAL VISTA
-                </span>
-              </div>
-
-              {/* Bottom Caption Strip inside Frame */}
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-code uppercase tracking-widest text-[#FFBC00] mb-1">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>Swalath Nagar, Malappuram, Kerala</span>
-                  </div>
-                  <p className="text-sm sm:text-base font-medium text-white/95 max-w-md">
-                    Thirty years of educational architecture, community hospitality, and living campus heritage.
-                  </p>
-                </div>
-
-                <a
-                  href="#about"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onExploreCampaign();
-                  }}
-                  className="inline-flex items-center gap-2 self-start sm:self-end px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-xs font-semibold text-white transition-colors"
-                >
-                  <span>Scroll to Explore</span>
-                  <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
-                </a>
-              </div>
+          {/* Right: Sleek Translucent Countdown Strip */}
+          <div className="bg-[#0B0D4C]/75 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-white self-start lg:self-end">
+            <div className="flex items-center justify-between gap-6 mb-1.5">
+              <span className="text-[10px] font-mono-code uppercase tracking-[0.2em] text-sky-200">
+                30th Anniversary Conference Countdown
+              </span>
+              <span className="text-[10px] font-mono-code text-[#FFBC00] font-semibold">08 FEB 2027</span>
             </div>
-
-            {/* Subtle 3-part Colour DNA Bar derived from Official Logo */}
-            <div className="mt-3 flex items-center justify-between gap-4 text-[11px] text-[#475069] px-1">
-              <div className="flex items-center gap-2">
-                <span className="inline-block w-3 h-3 rounded-full bg-[#171064]" title="Deep Navy" />
-                <span className="inline-block w-3 h-3 rounded-full bg-[#009DE0]" title="Azure Blue" />
-                <span className="inline-block w-3 h-3 rounded-full bg-[#00ADA9]" title="Teal" />
-                <span className="inline-block w-3 h-3 rounded-full bg-[#FFBC00]" title="Golden Amber" />
-                <span className="font-mono-code uppercase tracking-wider">Tricennium Palette</span>
-              </div>
-              <span className="font-mono-code hidden sm:inline">9 Projects · 30 Days · 1 Conference</span>
+            <div className="grid grid-cols-4 gap-3 sm:gap-5 text-center">
+              {[
+                { label: 'Days', val: countdown.days },
+                { label: 'Hrs', val: countdown.hours },
+                { label: 'Min', val: countdown.minutes },
+                { label: 'Sec', val: countdown.seconds },
+              ].map((unit) => (
+                <div key={unit.label}>
+                  <div className="font-editorial text-2xl sm:text-3xl font-bold leading-none text-white">
+                    {String(unit.val).padStart(2, '0')}
+                  </div>
+                  <div className="text-[9px] font-mono-code uppercase tracking-widest text-sky-200 mt-1">
+                    {unit.label}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

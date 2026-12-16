@@ -157,11 +157,67 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           ))}
         </div>
 
+        {/* Overlapping Flagship Conference Editorial Showcase (when All selected) */}
+        {selectedCategory === 'All' && projects[8] && (
+          <div className="mb-12 relative grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 h-72 sm:h-96 rounded-2xl overflow-hidden border border-[#171064]/15 shadow-md">
+              <img
+                src="./assets/campus-aerial.webp"
+                alt={projects[8].name}
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <div className="lg:col-span-6 lg:-ml-16 mt-[-2.5rem] lg:mt-0 mx-3 sm:mx-6 lg:mx-0 relative z-10 bg-white border border-[#171064]/15 rounded-2xl p-6 sm:p-9 shadow-2xl">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="px-3 py-1 rounded-full bg-[#FFBC00] text-[#171064] font-mono-code text-[11px] font-bold uppercase tracking-wider">
+                  Flagship Finale · {projects[8].code}
+                </span>
+                <span className="font-mono-code text-xs text-[#009DE0] font-semibold">
+                  {projects[8].dateRange}
+                </span>
+              </div>
+
+              <h3 className="font-editorial font-bold text-3xl sm:text-4xl text-[#171064] leading-tight">
+                {language === 'ml' && projects[8].nameMl ? projects[8].nameMl : projects[8].name}
+              </h3>
+              <p className="mt-2 font-editorial italic text-lg text-[#475069]">
+                {projects[8].shortTagline}
+              </p>
+              <p className="mt-3 text-sm text-[#475069] leading-relaxed">{projects[8].description}</p>
+
+              <div className="mt-5 pt-4 border-t border-[#171064]/10 flex flex-wrap items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#171064]">
+                  <MapPin className="w-4 h-4 text-[#00ADA9]" />
+                  {projects[8].venue}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(projects[8])}
+                    className="px-4 py-2 rounded-lg border border-[#171064]/18 text-xs font-bold text-[#171064] hover:bg-[#FAF9F5] cursor-pointer"
+                  >
+                    Details
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSelectForRegistration(projects[8].id)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#171064] hover:bg-[#009DE0] text-white text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <span>Register</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Asymmetric Editorial Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
-          {filteredProjects.map((project, index) => {
-            const isHeroSpan = selectedCategory === 'All' && (index === 0 || index === 8);
-            const colSpan = isHeroSpan ? 'lg:col-span-8' : 'lg:col-span-4';
+          {(selectedCategory === 'All' ? filteredProjects.slice(0, 8) : filteredProjects).map((project, index) => {
+            const isHeroSpan = selectedCategory === 'All' && (index === 0 || index === 5);
+            const colSpan = isHeroSpan ? 'lg:col-span-6' : 'lg:col-span-3';
 
             return (
               <article

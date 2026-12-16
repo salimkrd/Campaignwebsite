@@ -8,6 +8,7 @@ export interface PosterSpec {
   title: string;
   subtitle: string;
   description: string;
+  imageSrc: string;
   filename: string;
 }
 
@@ -18,17 +19,19 @@ export const POSTER_SPECS: PosterSpec[] = [
     title: 'Campaign Announcement',
     subtitle: 'Official Tricennium Mega Campaign Launch',
     description:
-      'Editorial announcement poster uniting the aerial Ma\'din Academy campus vista, flowing Tricennium spectrum ribbons, and the official 30th Anniversary crest.',
-    filename: 'Madin-Tricennium-Legacy30-Poster-01-Announcement.png',
+      'Editorial announcement poster uniting the aerial Ma\'din Academy campus vista, flowing Tricennium spectrum curves, and the official 30th Anniversary crest.',
+    imageSrc: './assets/posters/poster-01-announcement.jpg',
+    filename: 'Madin-Tricennium-Legacy30-Poster-01-Announcement.jpg',
   },
   {
     id: 'poster-02',
     number: 'Poster 02',
     title: '30 Days of Programmes and Initiatives',
-    subtitle: 'Nine Thematic Pillars Across Four Weeks',
+    subtitle: 'Seven Core Thematic Pillars',
     description:
-      'Deep-navy typographic composition showcasing the monumental 30 emblem and the nine interconnected educational, humanitarian, and cultural initiatives.',
-    filename: 'Madin-Tricennium-Legacy30-Poster-02-Programmes.png',
+      'Legacy 30 programmes poster showcasing the seven interconnected educational, community, humanitarian, youth, cultural, sustainability, and spiritual initiatives.',
+    imageSrc: './assets/posters/poster-02-programmes.jpg',
+    filename: 'Madin-Tricennium-Legacy30-Poster-02-Programmes.jpg',
   },
   {
     id: 'poster-03',
@@ -36,8 +39,9 @@ export const POSTER_SPECS: PosterSpec[] = [
     title: "Ma'din Tricennium Anniversary Conference",
     subtitle: '30th Anniversary Grand Convocation (1997–2027)',
     description:
-      'Ceremonial conference invitation framing the golden-domed Grand Mosque sanctuary in an architectural arch with warm Tricennium gold accents.',
-    filename: 'Madin-Tricennium-Legacy30-Poster-03-Conference.png',
+      'Ceremonial conference invitation highlighting Legacy 30 — 30th Anniversary Conference over the sunlit Ma\'din Academy campus panorama.',
+    imageSrc: './assets/posters/poster-03-conference.jpg',
+    filename: 'Madin-Tricennium-Legacy30-Poster-03-Conference.jpg',
   },
 ];
 

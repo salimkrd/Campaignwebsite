@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Download, Eye, FileText, Loader2, Sparkles, X } from 'lucide-react';
 import type {
   CampaignProject,
@@ -6,7 +6,7 @@ import type {
   LanguageCode,
   ScheduleProgramme,
 } from '../types/campaign';
-import { POSTER_SPECS, generatePosterDataUrl, type PosterId } from '../utils/posterGenerator';
+import { POSTER_SPECS, type PosterId } from '../utils/posterGenerator';
 import { downloadCampaignBrochurePDF } from '../utils/brochureGenerator';
 
 interface MediaCentreSectionProps {
@@ -22,43 +22,29 @@ export const MediaCentreSection: React.FC<MediaCentreSectionProps> = ({
   schedule,
   language,
 }) => {
-  const [posterUrls, setPosterUrls] = useState<Partial<Record<PosterId, string>>>({});
-  const [loadingPosters, setLoadingPosters] = useState(true);
   const [previewPosterId, setPreviewPosterId] = useState<PosterId | null>(null);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
 
-  useEffect(() => {
-    let active = true;
-    setLoadingPosters(true);
-    Promise.all(
-      POSTER_SPECS.map(async (spec) => {
-        const url = await generatePosterDataUrl(spec.id, settings, projects);
-        return [spec.id, url] as const;
-      })
-    )
-      .then((entries) => {
-        if (!active) return;
-        setPosterUrls(Object.fromEntries(entries));
-        setLoadingPosters(false);
-      })
-      .catch(() => {
-        if (active) setLoadingPosters(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [settings, projects]);
-
-  const handleDownloadPoster = (id: PosterId, filename: string) => {
-    const url = posterUrls[id];
-    if (!url) return;
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+  const handleDownloadPoster = async (imageSrc: string, filename: string) => {
+    try {
+      const response = await fetch(imageSrc);
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(blobUrl);
+    } catch {
+      const a = document.createElement('a');
+      a.href = imageSrc;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
   };
 
   const handleDownloadBrochure = async () => {
@@ -82,86 +68,72 @@ export const MediaCentreSection: React.FC<MediaCentreSectionProps> = ({
               {language === 'en' ? '07 / Posters & Media Centre' : '07 / പോസ്റ്ററുകളും ബ്രോഷറും'}
             </span>
             <h2 className="font-editorial font-bold text-3xl sm:text-5xl text-[#171064] mt-2">
-              Original Campaign Posters &amp; Brochure
+              Official Campaign Posters &amp; Brochure
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#475069] max-w-2xl">
-              Three bespoke promotional posters and a multi-page PDF campaign brochure rendered dynamically with
-              the official Ma&apos;din Tricennium crest, campus photography, and current campaign settings.
+              Three promotional posters designed for {settings.campaignName} alongside a multi-page A4 PDF
+              campaign brochure with the official Ma&apos;din Tricennium crest and campus photography.
             </p>
           </div>
         </div>
 
-        {/* Three Original Campaign Posters */}
+        {/* Three Campaign Posters */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7 mb-14">
-          {POSTER_SPECS.map((spec) => {
-            const url = posterUrls[spec.id];
-            return (
-              <article
-                key={spec.id}
-                className="bg-[#FAF9F5] border border-[#171064]/12 rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition-all"
-              >
-                <div>
-                  <div className="relative aspect-[5/7] bg-[#0E115E]/5 border-b border-[#171064]/10 overflow-hidden group">
-                    {loadingPosters || !url ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-[#475069]">
-                        <Loader2 className="w-6 h-6 animate-spin text-[#009DE0]" />
-                        <span className="text-xs font-mono-code">Rendering {spec.number}...</span>
-                      </div>
-                    ) : (
-                      <>
-                        <img
-                          src={url}
-                          alt={`${spec.number} — ${spec.title}`}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setPreviewPosterId(spec.id)}
-                          className="absolute inset-0 bg-[#171064]/0 hover:bg-[#171064]/35 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer"
-                          aria-label={`Preview ${spec.title}`}
-                        >
-                          <span className="px-4 py-2 rounded-full bg-white text-[#171064] text-xs font-bold shadow-lg inline-flex items-center gap-1.5">
-                            <Eye className="w-4 h-4" />
-                            <span>Full Preview</span>
-                          </span>
-                        </button>
-                      </>
-                    )}
-                  </div>
-
-                  <div className="p-5 sm:p-6">
-                    <span className="text-[11px] font-mono-code uppercase tracking-widest text-[#00ADA9] font-bold">
-                      {spec.number}
-                    </span>
-                    <h3 className="font-editorial font-bold text-2xl text-[#171064] mt-1">{spec.title}</h3>
-                    <p className="text-xs font-semibold text-[#009DE0] mt-0.5">{spec.subtitle}</p>
-                    <p className="mt-2.5 text-sm text-[#475069] leading-relaxed">{spec.description}</p>
-                  </div>
-                </div>
-
-                <div className="px-5 sm:px-6 pb-5 flex items-center gap-2.5">
+          {POSTER_SPECS.map((spec) => (
+            <article
+              key={spec.id}
+              className="bg-[#FAF9F5] border border-[#171064]/12 rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition-all"
+            >
+              <div>
+                <div className="relative bg-white border-b border-[#171064]/10 overflow-hidden group">
+                  <img
+                    src={spec.imageSrc}
+                    alt={`${spec.number} — ${spec.title}`}
+                    className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
                   <button
                     type="button"
-                    disabled={!url}
                     onClick={() => setPreviewPosterId(spec.id)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-[#171064]/18 bg-white hover:bg-[#171064]/5 text-xs font-bold text-[#171064] disabled:opacity-50 cursor-pointer"
+                    className="absolute inset-0 bg-[#171064]/0 hover:bg-[#171064]/35 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer"
+                    aria-label={`Preview ${spec.title}`}
                   >
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>Preview</span>
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!url}
-                    onClick={() => handleDownloadPoster(spec.id, spec.filename)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#171064] hover:bg-[#009DE0] text-white text-xs font-bold disabled:opacity-50 transition-colors cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download PNG</span>
+                    <span className="px-4 py-2 rounded-full bg-white text-[#171064] text-xs font-bold shadow-lg inline-flex items-center gap-1.5">
+                      <Eye className="w-4 h-4" />
+                      <span>Full Preview</span>
+                    </span>
                   </button>
                 </div>
-              </article>
-            );
-          })}
+
+                <div className="p-5 sm:p-6">
+                  <span className="text-[11px] font-mono-code uppercase tracking-widest text-[#00ADA9] font-bold">
+                    {spec.number}
+                  </span>
+                  <h3 className="font-editorial font-bold text-2xl text-[#171064] mt-1">{spec.title}</h3>
+                  <p className="text-xs font-semibold text-[#009DE0] mt-0.5">{spec.subtitle}</p>
+                  <p className="mt-2.5 text-sm text-[#475069] leading-relaxed">{spec.description}</p>
+                </div>
+              </div>
+
+              <div className="px-5 sm:px-6 pb-5 flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setPreviewPosterId(spec.id)}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-[#171064]/18 bg-white hover:bg-[#171064]/5 text-xs font-bold text-[#171064] cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Preview</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDownloadPoster(spec.imageSrc, spec.filename)}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#171064] hover:bg-[#009DE0] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download</span>
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
 
         {/* Multi-Page Downloadable Campaign Brochure (Real PDF) */}
@@ -265,7 +237,7 @@ export const MediaCentreSection: React.FC<MediaCentreSectionProps> = ({
       </div>
 
       {/* Poster Fullscreen Preview Modal */}
-      {previewPosterId && previewSpec && posterUrls[previewPosterId] && (
+      {previewPosterId && previewSpec && (
         <div
           className="fixed inset-0 z-50 bg-[#080A36]/90 backdrop-blur-xs flex items-center justify-center p-4"
           role="dialog"
@@ -286,11 +258,11 @@ export const MediaCentreSection: React.FC<MediaCentreSectionProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => handleDownloadPoster(previewSpec.id, previewSpec.filename)}
+                  onClick={() => handleDownloadPoster(previewSpec.imageSrc, previewSpec.filename)}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#171064] text-white text-xs font-bold hover:bg-[#009DE0] cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Download PNG</span>
+                  <span>Download Poster</span>
                 </button>
                 <button
                   type="button"
@@ -305,7 +277,7 @@ export const MediaCentreSection: React.FC<MediaCentreSectionProps> = ({
 
             <div className="p-4 sm:p-6 bg-[#FAF9F5] overflow-y-auto flex justify-center">
               <img
-                src={posterUrls[previewPosterId]}
+                src={previewSpec.imageSrc}
                 alt={previewSpec.title}
                 className="max-h-[72vh] w-auto rounded-lg shadow-lg border border-[#171064]/12"
               />

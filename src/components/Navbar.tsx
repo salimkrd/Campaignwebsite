@@ -11,14 +11,38 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'home', en: 'Home', ml: 'ഹോം' },
-  { id: 'about', en: 'About', ml: 'ആമുഖം' },
-  { id: 'projects', en: 'Campaign Projects', ml: 'പദ്ധതികൾ' },
-  { id: 'schedule', en: 'Programme Schedule', ml: 'ഷെഡ്യൂൾ' },
-  { id: 'register', en: 'Registration', ml: 'രജിസ്ട്രേഷൻ' },
-  { id: 'updates', en: 'Live Updates', ml: 'അപ്ഡേറ്റുകൾ' },
-  { id: 'gallery', en: 'Gallery', ml: 'ഗാലറി' },
-  { id: 'media', en: 'Media Centre', ml: 'മീഡിയ' },
+  { id: 'home', en: 'Home', compactEn: 'Home', ml: 'ഹോം', compactMl: 'ഹോം' },
+  { id: 'about', en: 'About', compactEn: 'About', ml: 'ആമുഖം', compactMl: 'ആമുഖം' },
+  {
+    id: 'projects',
+    en: 'Campaign Projects',
+    compactEn: 'Projects',
+    ml: 'പദ്ധതികൾ',
+    compactMl: 'പദ്ധതികൾ',
+  },
+  {
+    id: 'schedule',
+    en: 'Programme Schedule',
+    compactEn: 'Schedule',
+    ml: 'ഷെഡ്യൂൾ',
+    compactMl: 'ഷെഡ്യൂൾ',
+  },
+  {
+    id: 'register',
+    en: 'Registration',
+    compactEn: 'Register',
+    ml: 'രജിസ്ട്രേഷൻ',
+    compactMl: 'രജിസ്റ്റർ',
+  },
+  {
+    id: 'updates',
+    en: 'Live Updates',
+    compactEn: 'Updates',
+    ml: 'അപ്ഡേറ്റുകൾ',
+    compactMl: 'അപ്ഡേറ്റുകൾ',
+  },
+  { id: 'gallery', en: 'Gallery', compactEn: 'Gallery', ml: 'ഗാലറി', compactMl: 'ഗാലറി' },
+  { id: 'media', en: 'Media Centre', compactEn: 'Media', ml: 'മീഡിയ', compactMl: 'മീഡിയ' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -83,19 +107,23 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           {/* Center: Institutional Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main Navigation">
+          <nav className="hidden xl:flex items-center gap-px 2xl:gap-0.5" aria-label="Main Navigation">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                aria-label={language === 'en' ? item.en : item.ml}
                 onClick={(e) => {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className="px-2 py-2 text-[12.5px] font-semibold text-[#15182B]/80 hover:text-[#171064] transition-colors relative group whitespace-nowrap"
+                className="px-1 py-2 text-[11px] font-semibold text-[#15182B]/80 hover:text-[#171064] transition-colors relative group whitespace-nowrap 2xl:px-2 2xl:text-[12.5px]"
               >
-                {language === 'en' ? item.en : item.ml}
-                <span className="absolute inset-x-2 bottom-1 h-[2px] bg-[#009DE0] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                <span className="2xl:hidden">
+                  {language === 'en' ? item.compactEn : item.compactMl ?? item.ml}
+                </span>
+                <span className="hidden 2xl:inline">{language === 'en' ? item.en : item.ml}</span>
+                <span className="absolute inset-x-1 bottom-1 h-[2px] bg-[#009DE0] scale-x-0 group-hover:scale-x-100 transition-transform origin-left 2xl:inset-x-2" />
               </a>
             ))}
           </nav>

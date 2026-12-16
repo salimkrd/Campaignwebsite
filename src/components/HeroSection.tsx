@@ -63,12 +63,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="absolute inset-0 w-full h-full object-cover object-[center_58%]"
       />
 
-      {/* Subtle Sky Airiness (no heavy white fade, preserves vibrant natural sky & campus) */}
+      {/* Luminous Top Sky + Subtle Feathered Mid-Hillside Scrim for White Editorial Type + Bottom Footer Scrim */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[42%]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[28%]"
         style={{
           background:
-            'linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.12) 55%, rgba(255,255,255,0.0) 100%)',
+            'linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.0) 100%)',
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-[26%] h-[34%]"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 85% at 50% 50%, rgba(11,13,76,0.52) 0%, rgba(11,13,76,0.22) 55%, rgba(11,13,76,0.0) 100%)',
         }}
       />
       <div
@@ -144,29 +151,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* Centered Luxury Editorial Lockup */}
-        <div className="text-center max-w-4xl mx-auto pt-4 sm:pt-6 space-y-3">
+        <div className="text-center max-w-4xl mx-auto pt-2 sm:pt-3 space-y-3">
           {/* Official Crest Alone — No White Pill, No Extra Text */}
           <div className="flex justify-center">
             <img
               src="./assets/madin-tricennium-logo.png"
               alt="Ma'din Tricennium Official 30th Anniversary Logo"
-              className="h-20 sm:h-24 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.7)]"
+              className="h-20 sm:h-24 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)]"
             />
           </div>
 
-          <p className="text-[11px] sm:text-xs font-mono-code uppercase tracking-[0.34em] text-[#0E115E] font-bold pt-0.5">
+          <p className="text-[11px] sm:text-xs font-mono-code uppercase tracking-[0.34em] text-[#FFBC00] font-bold pt-2 [text-shadow:0_2px_10px_rgba(11,13,76,0.95)]">
             {language === 'en'
               ? '30-Day Mega Anniversary Campaign'
               : 'മുപ്പതു ദിന വാർഷിക മെഗാ കാമ്പെയ്ൻ'}
           </p>
 
           {/* Monumental Campaign Display Title */}
-          <h1 className="font-editorial font-bold text-6xl sm:text-7xl lg:text-[6.2rem] leading-[0.88] tracking-tight text-[#171064] drop-shadow-[0_2px_16px_rgba(255,255,255,0.65)]">
+          <h1 className="font-editorial font-bold text-6xl sm:text-7xl lg:text-[6.2rem] leading-[0.88] tracking-tight text-white [text-shadow:0_4px_24px_rgba(11,13,76,0.85)]">
             {settings.campaignName}
           </h1>
 
           {/* Exact Required Tagline in Italic Editorial Serif */}
-          <p className="font-editorial italic font-semibold text-2xl sm:text-3xl lg:text-[2.15rem] text-[#0E115E] leading-snug drop-shadow-[0_1px_10px_rgba(255,255,255,0.7)]">
+          <p className="font-editorial italic font-semibold text-2xl sm:text-3xl lg:text-[2.15rem] text-[#FAF9F5] leading-snug [text-shadow:0_2px_16px_rgba(11,13,76,0.95)]">
             &ldquo;{settings.tagline}&rdquo;
           </p>
 

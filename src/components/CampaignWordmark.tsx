@@ -217,25 +217,25 @@ export const EditorialArtPlate: React.FC<EditorialArtPlateProps> = ({
           30
         </text>
 
-        {/* Accent Badge */}
-        <rect x="32" y="32" width="6" height="44" fill={accentColor} />
+        {/* Subtle Bottom-Left Architectural Plate Stamp */}
+        <rect x="32" y="348" width="4" height="36" fill={accentColor} />
         <text
-          x="50"
-          y="50"
+          x="46"
+          y="362"
           fill="#FFBC00"
           fontFamily="JetBrains Mono, monospace"
-          fontSize="13"
+          fontSize="11"
           fontWeight="600"
           letterSpacing="2"
         >
           MA&apos;DIN TRICENNIUM
         </text>
         <text
-          x="50"
-          y="72"
-          fill="#FFFFFF"
+          x="46"
+          y="381"
+          fill="rgba(255,255,255,0.85)"
           fontFamily="Plus Jakarta Sans, sans-serif"
-          fontSize="15"
+          fontSize="13"
           fontWeight="600"
         >
           {code} · CONCEPT PLATE

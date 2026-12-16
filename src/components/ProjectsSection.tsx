@@ -227,22 +227,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 <div>
                   <div className={`relative overflow-hidden ${isHeroSpan ? 'h-56 sm:h-64' : 'h-48'}`}>
                     {renderProjectVisual(project)}
-                    <div className="absolute top-3 left-3 flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded bg-[#171064]/90 text-white font-mono-code text-[11px] font-semibold">
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-1 rounded bg-[#171064]/92 text-white font-mono-code text-[11px] font-semibold shrink-0">
                         {project.code}
                       </span>
-                      <span className="px-2.5 py-1 rounded bg-white/95 text-[#171064] text-[11px] font-bold">
-                        {project.category}
-                      </span>
+                      {project.isDemo && (
+                        <span className="px-2 py-0.5 rounded bg-black/60 backdrop-blur-xs text-[10px] font-mono-code text-[#FFBC00] shrink-0">
+                          DEMO
+                        </span>
+                      )}
                     </div>
-                    {project.isDemo && (
-                      <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/55 backdrop-blur-xs text-[10px] font-mono-code text-[#FFBC00]">
-                        DEMO CONCEPT
-                      </span>
-                    )}
                   </div>
 
                   <div className="p-5 sm:p-6">
+                    <span className="inline-block text-[11px] font-mono-code uppercase tracking-wider font-semibold text-[#009DE0] mb-1.5">
+                      {project.category}
+                    </span>
                     <h3 className="font-editorial font-bold text-2xl text-[#171064] leading-snug">
                       {language === 'ml' && project.nameMl ? project.nameMl : project.name}
                     </h3>

@@ -33,7 +33,7 @@ export const LiveUpdatesSection: React.FC<LiveUpdatesSectionProps> = ({
     <section id="updates" className="py-16 sm:py-24 bg-white border-b border-[#171064]/10">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div data-reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <span className="text-[11px] font-mono-code uppercase tracking-[0.22em] text-[#009DE0] font-semibold">
               {language === 'en' ? '05 / Campaign Dispatch' : '05 / ലൈവ് അപ്ഡേറ്റുകൾ'}
@@ -61,7 +61,7 @@ export const LiveUpdatesSection: React.FC<LiveUpdatesSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Featured Dispatch */}
           {featured && (
-            <article className="lg:col-span-6 bg-[#FAF9F5] border border-[#171064]/14 rounded-2xl overflow-hidden shadow-xs">
+            <article data-reveal className="lg:col-span-6 bg-[#FAF9F5] border border-[#171064]/14 rounded-2xl overflow-hidden shadow-xs">
               {featured.hasPhoto && featured.photoSrc && (
                 <div className="relative h-64 overflow-hidden">
                   <img
@@ -115,6 +115,7 @@ export const LiveUpdatesSection: React.FC<LiveUpdatesSectionProps> = ({
             {rest.map((item) => (
               <article
                 key={item.id}
+                data-reveal="card"
                 className="relative bg-white border border-[#171064]/12 rounded-xl p-5 hover:border-[#009DE0] transition-colors shadow-2xs"
               >
                 <span className="absolute -left-[31px] top-6 w-3 h-3 rounded-full bg-white border-2 border-[#009DE0]" />

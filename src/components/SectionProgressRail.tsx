@@ -39,7 +39,7 @@ export const SectionProgressRail: React.FC = () => {
 
   const jumpTo = (id: string) => {
     setDrawerOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
   };
 
   return (
@@ -95,7 +95,7 @@ export const SectionProgressRail: React.FC = () => {
         {/* Bottom Back-to-Top Chevron */}
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => window.scrollTo({ top: 0 })}
           className="p-2 text-white/70 hover:text-[#FFBC00] transition-colors cursor-pointer"
           aria-label="Scroll back to top"
         >

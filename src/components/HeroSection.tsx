@@ -60,7 +60,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <img
         src="./assets/campus-aerial.webp"
         alt="Aerial panorama of Ma'din Academy Campus showing the academic buildings, central courtyard, Grand Mosque, and lush surrounding hills"
-        className="absolute inset-0 w-full h-full object-cover object-[center_58%]"
+        className="hero-panorama absolute inset-0 w-full h-full object-cover object-[center_58%]"
       />
 
       {/* Luminous Top Sky + Subtle Feathered Mid-Hillside Scrim for White Editorial Type + Bottom Footer Scrim */}
@@ -99,7 +99,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setActivePin(isSelected ? null : pin.id)}
-                className={`group relative w-7 h-7 rounded-full border-2 border-white shadow-xl flex items-center justify-center transition-all cursor-pointer ${
+                className={`group relative w-7 h-7 rounded-full border-2 border-white shadow-xl flex items-center justify-center transition-all duration-300 cursor-pointer ${
                   isSelected
                     ? 'bg-[#FFBC00] scale-115'
                     : 'bg-[#171064]/85 hover:bg-[#009DE0] hover:scale-110'
@@ -107,14 +107,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 aria-label={`Inspect ${pin.title}`}
               >
                 <span
-                  className={`w-2 h-2 rounded-full ${
+                  className={`pointer-events-none absolute inset-0 rounded-full hero-pin-pulse ${
+                    isSelected ? 'bg-[#FFBC00]/70' : 'bg-[#009DE0]/60'
+                  }`}
+                />
+                <span
+                  className={`relative z-10 w-2 h-2 rounded-full ${
                     isSelected ? 'bg-[#171064]' : 'bg-[#FFBC00]'
                   }`}
                 />
               </button>
 
               {isSelected && (
-                <div className="mt-2.5 -translate-x-1/2 left-1/2 relative w-56 bg-white/95 backdrop-blur-md text-[#171064] rounded-xl px-3.5 py-2.5 shadow-2xl border border-[#171064]/15">
+                <div className="hero-pin-card mt-2.5 -translate-x-1/2 left-1/2 relative w-56 bg-white/95 backdrop-blur-md text-[#171064] rounded-xl px-3.5 py-2.5 shadow-2xl border border-[#171064]/15">
                   <div className="flex items-center gap-1.5 text-[10px] font-mono-code uppercase tracking-wider text-[#009DE0] font-semibold">
                     <MapPin className="w-3 h-3" />
                     <span>Campus Zone</span>
@@ -151,13 +156,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* Centered Luxury Editorial Lockup */}
-        <div className="text-center max-w-4xl mx-auto pt-2 sm:pt-3 space-y-3">
+        <div className="hero-intro text-center max-w-4xl mx-auto pt-2 sm:pt-3 space-y-3">
           {/* Official Crest Alone — No White Pill, No Extra Text */}
           <div className="flex justify-center">
             <img
               src="./assets/madin-tricennium-logo.png"
               alt="Ma'din Tricennium Official 30th Anniversary Logo"
-              className="h-20 sm:h-24 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)]"
+              className="hero-crest-float h-20 sm:h-24 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)]"
             />
           </div>
 
@@ -219,7 +224,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="inline-flex items-center gap-2 text-xs font-mono-code uppercase tracking-[0.22em] text-white/90 hover:text-[#FFBC00] transition-colors"
               >
                 <span>Scroll to 30-Day Story</span>
-                <ArrowDown className="w-3.5 h-3.5 animate-bounce text-[#FFBC00]" />
+                <ArrowDown className="w-3.5 h-3.5 motion-safe:animate-bounce text-[#FFBC00]" />
               </a>
             </div>
           </div>

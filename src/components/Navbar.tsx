@@ -52,11 +52,17 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAdmin,
 }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 36);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 36);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0);
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -64,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     setMobileOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ block: 'start' });
     }
   };
 
@@ -76,8 +82,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'bg-[#FAF9F5]/95 backdrop-blur-sm border-b border-[#171064]/8'
       }`}
     >
-      {/* Top 3px Tricennium Spectrum Rule */}
-      <div className="h-[3px] w-full bg-tricennium-spectrum" />
+      {/* Top 3px Tricennium Spectrum Rule + Live Reading Progress Indicator */}
+      <div className="relative h-[3px] w-full bg-[#171064]/10 overflow-hidden">
+        <div className="h-full w-full bg-tricennium-spectrum opacity-45" />
+        <div
+          className="absolute inset-y-0 left-0 bg-tricennium-spectrum transition-[width] duration-150 ease-out"
+          style={{ width: `${Math.max(12, scrollProgress)}%` }}
+        />
+      </div>
 
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`flex items-center justify-between transition-all ${scrolled ? 'h-16' : 'h-20'}`}>
@@ -174,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile / Tablet Drawer */}
       {mobileOpen && (
-        <div className="xl:hidden border-t border-[#171064]/10 bg-white px-4 py-4 shadow-lg">
+        <div className="menu-panel xl:hidden border-t border-[#171064]/10 bg-white px-4 py-4 shadow-lg">
           <div className="mb-3 pb-3 border-b border-[#171064]/10 flex items-center justify-between">
             <CampaignWordmark campaignName={settings.campaignName} compact />
             <button

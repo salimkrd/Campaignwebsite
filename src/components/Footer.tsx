@@ -18,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, projects, schedule, on
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/12">
           {/* Brand Column */}
-          <div className="lg:col-span-5 space-y-5">
+          <div data-reveal="card" className="lg:col-span-5 space-y-5">
             <div className="flex flex-wrap items-center gap-4">
               <div className="bg-white rounded-xl p-2.5 inline-flex items-center">
                 <img
@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, projects, schedule, on
           </div>
 
           {/* Quick Navigation */}
-          <div className="lg:col-span-2 space-y-3">
+          <div data-reveal="card" className="lg:col-span-2 space-y-3">
             <h3 className="text-xs font-mono-code uppercase tracking-widest text-[#FFBC00] font-bold">
               Navigation
             </h3>
@@ -87,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, projects, schedule, on
           </div>
 
           {/* Featured Programmes */}
-          <div className="lg:col-span-3 space-y-3">
+          <div data-reveal="card" className="lg:col-span-3 space-y-3">
             <h3 className="text-xs font-mono-code uppercase tracking-widest text-[#FFBC00] font-bold">
               Key Initiatives (Demo)
             </h3>
@@ -103,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, projects, schedule, on
           </div>
 
           {/* Governance & Demo Notice */}
-          <div className="lg:col-span-2 space-y-3">
+          <div data-reveal="card" className="lg:col-span-2 space-y-3">
             <h3 className="text-xs font-mono-code uppercase tracking-widest text-[#FFBC00] font-bold">
               Prototype Notice
             </h3>

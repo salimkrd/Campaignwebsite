@@ -117,7 +117,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     <section id="projects" className="py-16 sm:py-24 bg-[#FAF9F5] border-b border-[#171064]/10">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div data-reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <span className="text-[11px] font-mono-code uppercase tracking-[0.22em] text-[#009DE0] font-semibold">
               {language === 'en' ? '02 / Campaign Projects' : '02 / കാമ്പെയ്ൻ പദ്ധതികൾ'}
@@ -164,8 +164,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
         {/* Overlapping Flagship Conference Editorial Showcase (when All selected) */}
         {selectedCategory === 'All' && projects[8] && (
-          <div className="mb-12 relative grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-7 h-72 sm:h-96 rounded-2xl overflow-hidden border border-[#171064]/15 shadow-md">
+          <div data-reveal className="mb-12 relative grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-start-1 lg:col-end-8 lg:row-start-1 h-72 sm:h-96 rounded-2xl overflow-hidden border border-[#171064]/15 shadow-md">
               <img
                 src="./assets/campus-aerial.webp"
                 alt={projects[8].name}
@@ -173,7 +173,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               />
             </div>
 
-            <div className="lg:col-span-6 lg:-ml-16 mt-[-2.5rem] lg:mt-0 mx-3 sm:mx-6 lg:mx-0 relative z-10 bg-white border border-[#171064]/15 rounded-2xl p-6 sm:p-9 shadow-2xl">
+            <div className="lg:col-start-7 lg:col-end-13 lg:row-start-1 mt-[-2.5rem] lg:mt-0 mx-3 sm:mx-6 lg:mx-0 relative z-10 bg-white border border-[#171064]/15 rounded-2xl p-6 sm:p-9 shadow-2xl">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="px-3 py-1 rounded-full bg-[#FFBC00] text-[#171064] font-mono-code text-[11px] font-bold uppercase tracking-wider">
                   Flagship Finale · {projects[8].code}
@@ -219,14 +219,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         )}
 
         {/* Asymmetric Editorial Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-6">
           {(selectedCategory === 'All' ? filteredProjects.slice(0, 8) : filteredProjects).map((project, index) => {
             const isHeroSpan = selectedCategory === 'All' && (index === 0 || index === 5);
-            const colSpan = isHeroSpan ? 'lg:col-span-6' : 'lg:col-span-3';
+            const colSpan = isHeroSpan ? 'xl:col-span-6' : 'xl:col-span-3';
 
             return (
               <article
                 key={project.id}
+                data-reveal="card"
                 className={`${colSpan} bg-white border border-[#171064]/12 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#009DE0] hover:shadow-md transition-all group`}
               >
                 <div>
@@ -266,7 +267,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 pb-5 pt-2 flex items-center justify-between gap-3">
+                <div className="px-5 sm:px-6 pb-5 pt-2 flex flex-wrap items-center justify-between gap-3">
                   <span
                     className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
                       project.registrationOpen ? 'text-emerald-700' : 'text-slate-500'

@@ -46,6 +46,7 @@
 /* Brand gradient stroke / accent ribbon */
 .bg-tricennium-spectrum {
   background: linear-gradient(90deg, #171064 0%, #009de0 35%, #00ada9 68%, #ffbc00 100%);
+  background-size: 200% 100%;
 }
 
 /* Hide scrollbars cleanly for horizontal day rail */
@@ -55,6 +56,183 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes campaign-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes campus-ken-burns {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.015) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes spectrum-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes spectrum-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes beacon-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes crest-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --entrance-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  header .bg-tricennium-spectrum {
+    transform-origin: left;
+    animation:
+      spectrum-draw 850ms var(--entrance-ease) forwards,
+      spectrum-shimmer 10s ease-in-out 1s infinite;
+  }
+
+  .hero-panorama {
+    animation: campus-ken-burns 26s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hero-crest-float {
+    animation: crest-float 5.5s ease-in-out infinite;
+  }
+
+  .hero-intro > * {
+    animation: campaign-rise 780ms var(--entrance-ease) backwards;
+  }
+
+  .hero-intro > :nth-child(1) { animation-delay: 60ms; }
+  .hero-intro > :nth-child(2) { animation-delay: 160ms; }
+  .hero-intro > :nth-child(3) { animation-delay: 250ms; }
+  .hero-intro > :nth-child(4) { animation-delay: 340ms; }
+  .hero-intro > :nth-child(5) { animation-delay: 440ms; }
+
+  .hero-pin-pulse {
+    animation: beacon-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .hero-pin-card {
+    animation: card-pop 280ms var(--entrance-ease) both;
+  }
+
+  /* Smooth scroll-reveal baseline & revealed state */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.35rem);
+    transition:
+      opacity 680ms var(--entrance-ease),
+      transform 680ms var(--entrance-ease);
+    will-change: opacity, transform;
+  }
+
+  [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  [data-reveal="card"]:nth-child(4n + 2) { transition-delay: 70ms; }
+  [data-reveal="card"]:nth-child(4n + 3) { transition-delay: 140ms; }
+  [data-reveal="card"]:nth-child(4n + 4) { transition-delay: 210ms; }
+
+  [role="dialog"] > div,
+  .menu-panel {
+    animation: campaign-rise 280ms var(--entrance-ease);
+  }
+
+  .hero-intro button,
+  .editorial-card {
+    transition:
+      transform 280ms var(--entrance-ease),
+      box-shadow 280ms var(--entrance-ease),
+      border-color 220ms ease,
+      background-color 220ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-intro button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -8px rgba(11, 13, 76, 0.45);
+    }
+
+    article[data-reveal="card"]:hover,
+    button[data-reveal="card"]:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .hero-intro button:active {
+    transform: translateY(1px);
+  }
+
+  /* Keyboard navigation should show a focused control immediately. */
+  [data-reveal]:focus-within,
+  .hero-intro > :focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
 }
 
 /* Print optimization for Registration Pass */

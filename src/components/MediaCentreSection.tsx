@@ -62,7 +62,7 @@ export const MediaCentreSection: React.FC<MediaCentreSectionProps> = ({
     <section id="media" className="py-16 sm:py-24 bg-white border-b border-[#171064]/10">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div data-reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <span className="text-[11px] font-mono-code uppercase tracking-[0.22em] text-[#009DE0] font-semibold">
               {language === 'en' ? '07 / Posters & Media Centre' : '07 / പോസ്റ്ററുകളും ബ്രോഷറും'}
@@ -82,6 +82,7 @@ export const MediaCentreSection: React.FC<MediaCentreSectionProps> = ({
           {POSTER_SPECS.map((spec) => (
             <article
               key={spec.id}
+              data-reveal="card"
               className="bg-[#FAF9F5] border border-[#171064]/12 rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition-all"
             >
               <div>
@@ -139,6 +140,7 @@ export const MediaCentreSection: React.FC<MediaCentreSectionProps> = ({
         {/* Multi-Page Downloadable Campaign Brochure (Real PDF) */}
         <div
           id="brochure"
+          data-reveal
           className="rounded-2xl bg-[#171064] text-white overflow-hidden border border-[#171064] shadow-xl grid grid-cols-1 lg:grid-cols-12"
         >
           <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">

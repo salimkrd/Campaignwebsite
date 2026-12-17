@@ -145,7 +145,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
     <section id="schedule" className="py-16 sm:py-24 bg-white border-b border-[#171064]/10">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header & Automatic Status Clock Switcher */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div data-reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <span className="text-[11px] font-mono-code uppercase tracking-[0.22em] text-[#00ADA9] font-semibold">
               {language === 'en' ? '03 / 30-Day Programme Schedule' : '03 / 30-ദിന പ്രോഗ്രാം ഷെഡ്യൂൾ'}
@@ -189,7 +189,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
         </div>
 
         {/* Interactive 30-Day Campaign Calendar Strip */}
-        <div className="bg-[#FAF9F5] border border-[#171064]/12 rounded-2xl p-4 sm:p-6 mb-8">
+        <div data-reveal className="bg-[#FAF9F5] border border-[#171064]/12 rounded-2xl p-4 sm:p-6 mb-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#FFBC00]" />
@@ -351,6 +351,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
               return (
                 <article
                   key={item.id}
+                  data-reveal="card"
                   className={`py-6 px-3 sm:px-5 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-5 items-center ${
                     item.featured
                       ? 'bg-[#FAF9F5]/85 hover:bg-[#FAF9F5]'

@@ -66,7 +66,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ gallery, languag
     <section id="gallery" className="py-16 sm:py-24 bg-[#FAF9F5] border-b border-[#171064]/10">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div data-reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
             <span className="text-[11px] font-mono-code uppercase tracking-[0.22em] text-[#00ADA9] font-semibold">
               {language === 'en' ? '06 / Visual Archive' : '06 / ഫോട്ടോ ഗാലറി'}
@@ -109,6 +109,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ gallery, languag
             return (
               <button
                 key={item.id}
+                data-reveal="card"
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
                 className={`${spanClass} text-left group relative rounded-2xl overflow-hidden border border-[#171064]/12 bg-white shadow-2xs hover:shadow-lg transition-all cursor-pointer`}

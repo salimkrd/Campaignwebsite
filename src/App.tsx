@@ -27,6 +27,7 @@ import { MediaCentreSection } from './components/MediaCentreSection';
 import { Footer } from './components/Footer';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
 import { SectionProgressRail } from './components/SectionProgressRail';
+import { useScrollReveals } from './hooks/useScrollReveals';
 
 const STORAGE_KEYS = {
   settings: 'mt30_settings_v2',
@@ -47,6 +48,7 @@ function readStored<T>(key: string, fallback: T): T {
 }
 
 export function App() {
+  const pageRef = useScrollReveals();
   const [settings, setSettings] = useState<CampaignSettings>(() =>
     readStored(STORAGE_KEYS.settings, DEFAULT_CAMPAIGN_SETTINGS)
   );
@@ -90,7 +92,10 @@ export function App() {
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
   };
 
   const handleSelectForRegistration = (projectId: string) => {
@@ -108,7 +113,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-[#15182B] xl:pr-11">
+    <div ref={pageRef} className="min-h-screen flex flex-col bg-[#FAF9F5] text-[#15182B] xl:pr-11">
       <Navbar
         settings={settings}
         language={language}

@@ -87,7 +87,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings, language }
             <span className="text-xs font-mono-code tracking-widest text-sky-200">1997 — 2027</span>
           </div>
 
-          <div className="relative z-10 my-auto py-10">
+          <div data-reveal className="relative z-10 my-auto py-10">
             <div
               className="font-editorial font-bold text-[8.5rem] sm:text-[11rem] leading-[0.78] tracking-tighter select-none bg-clip-text text-transparent"
               style={{
@@ -119,12 +119,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings, language }
             <span className="text-[11px] font-mono-code uppercase tracking-[0.28em] text-[#009DE0] font-semibold">
               Institutional Purpose
             </span>
-            <h2 className="font-editorial font-bold text-3xl sm:text-5xl text-[#171064] mt-2 leading-[1.05]">
+            <h2 data-reveal className="font-editorial font-bold text-3xl sm:text-5xl text-[#171064] mt-2 leading-[1.05]">
               {language === 'en'
                 ? 'Seven Commitments Guiding the Tricennium Prelude'
                 : 'ഏഴ് അടിസ്ഥാന മൂല്യങ്ങളിൽ അധിഷ്ഠിതമായ മുപ്പതു ദിന മുന്നൊരുക്കം'}
             </h2>
-            <p className="mt-3 font-editorial italic text-xl text-[#475069]">
+            <p data-reveal className="mt-3 font-editorial italic text-xl text-[#475069]">
               Knowledge, social responsibility, spiritual clarity, and community uplift.
             </p>
 
@@ -132,7 +132,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings, language }
               {PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
-                  <div key={pillar.num} className="py-4 flex items-start gap-4 group">
+                  <div data-reveal="card" key={pillar.num} className="py-4 flex items-start gap-4 group">
                     <span className="font-mono-code text-[11px] font-bold text-[#FFBC00] bg-[#171064] px-2 py-0.5 rounded mt-0.5 shrink-0">
                       {pillar.num}
                     </span>
@@ -153,7 +153,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings, language }
 
       {/* 30-Day Campaign Arc Strip */}
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-14">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <span className="text-[11px] font-mono-code uppercase tracking-[0.24em] text-[#00ADA9] font-semibold">
               30-Day Campaign Arc (Proposed Structure)
@@ -171,6 +171,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings, language }
           {JOURNEY_STAGES.map((stage, i) => (
             <div
               key={stage.days}
+              data-reveal="card"
               className={`p-5 rounded-xl border transition-all ${
                 i === 4
                   ? 'bg-[#171064] text-white border-[#171064]'

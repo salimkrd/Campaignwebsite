@@ -166,7 +166,7 @@ export const RegistrationSection: React.FC<RegistrationSectionProps> = ({
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-5 space-y-6">
+          <div data-reveal className="lg:col-span-5 space-y-6">
             <div>
               <span className="text-[11px] font-mono-code uppercase tracking-[0.22em] text-[#009DE0] font-semibold">
                 {language === 'en' ? '04 / Online Registration' : '04 / ഓൺലൈൻ രജിസ്ട്രേഷൻ'}
@@ -217,6 +217,7 @@ export const RegistrationSection: React.FC<RegistrationSectionProps> = ({
             {confirmedPass ? (
               <div
                 id="registration-pass-printable"
+                data-reveal
                 className="bg-white border-2 border-[#171064] rounded-2xl overflow-hidden shadow-xl"
               >
                 <div className="bg-[#171064] px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
@@ -349,6 +350,7 @@ export const RegistrationSection: React.FC<RegistrationSectionProps> = ({
             ) : (
               <form
                 onSubmit={handleSubmit}
+                data-reveal
                 noValidate
                 className="bg-white border border-[#171064]/12 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5"
               >
